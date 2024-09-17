@@ -8,7 +8,7 @@
 
 buildscript {
     ext {
-        vXnat = "1.8.11-SNAPSHOT"
+        vXnat = "1.8.10"
     }
     dependencies {
         classpath "org.nrg.xnatx.plugins:datasets-schema-plugin:1.0.0-SNAPSHOT"    
