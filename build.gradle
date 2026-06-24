@@ -8,23 +8,24 @@
 
 buildscript {
     ext {
-        vXnat = "1.8.10"
+        vXnat = "1.10.1-SNAPSHOT"
+        vDatasetsSchema = "1.2.0-SNAPSHOT"
     }
     dependencies {
-        classpath "org.nrg.xnatx.plugins:datasets-schema-plugin:1.0.0-SNAPSHOT"    
+        classpath "org.nrg.xnatx.plugins:datasets-schema-plugin:${vDatasetsSchema}"
     }
 }
 
 plugins {
     id "java"
     id "maven-publish"
-    id "io.spring.dependency-management" version "1.1.0"
+    id "io.spring.dependency-management" version "1.1.7"
     id "net.linguica.maven-settings" version "0.5"
     id "org.nrg.xnat.build.xnat-data-builder" version "${vXnat}"
 }
 
 group "org.nrg.xnatx.plugins"
-version "1.1.0"
+version "1.2.0-SNAPSHOT"
 
 description = "ML Schema Plugin"
 
@@ -50,9 +51,7 @@ dependencies {
     implementation("org.nrg.xnat:web") {
         transitive = false
     }
-    implementation("org.nrg.xnat:xnat-data-models") {
-        transitive = false
-    }
+    // xnat-data-models merged into xnat-web in monorepo 1.10
     implementation("org.nrg.xdat:core") {
         transitive = false
     }
@@ -65,7 +64,7 @@ dependencies {
         transitive = false
     }
 
-    implementation "org.nrg.xnatx.plugins:datasets-schema-plugin:1.0.0-SNAPSHOT"
+    implementation "org.nrg.xnatx.plugins:datasets-schema-plugin:${vDatasetsSchema}"
     implementation "org.slf4j:slf4j-api"
     implementation "org.slf4j:log4j-over-slf4j"
 }
@@ -73,7 +72,7 @@ dependencies {
 // Apply a specific Java toolchain to ease working on different environments.
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(8)
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
